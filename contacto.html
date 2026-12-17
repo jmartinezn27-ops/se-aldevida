@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto | Señal Viva</title>
+<meta name="description" content="Ponte en contacto con Marco Javier Vargas Moreno, titular y administrador de la guía educativa Señal Viva.">
+<meta name="author" content="Marco Javier Vargas Moreno">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f1f12">
+<link rel="icon" href="img/favicon.ico" type="image/x-icon">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root{
+  --verde-950:#0a1a0d; --verde-900:#0f2413; --verde-800:#163a1c;
+  --verde-700:#1e4d26; --verde-600:#2a6633; --verde-500:#3a8444;
+  --verde-400:#5aa565; --verde-300:#8cc795; --verde-200:#bfe3c4;
+  --verde-100:#e3f2e5; --verde-50:#f2f9f3;
+  --blanco:#ffffff; --texto:#10241a; --texto-suave:#3d5a44;
+  --linea:#bfe3c4; --max:1140px;
+  --trans:0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+  --fuente:'Palatino Linotype','Book Antiqua',Georgia,serif;
+  --fuente-sans:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;
+}
+html, body{ scroll-behavior:smooth; }
+body{ font-family:var(--fuente-sans); color:var(--texto); background:var(--verde-50);
+  line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased; min-height:100vh; }
+.contenedor{ width:100%; max-width:var(--max); margin:0 auto; padding:0 32px; }
+a{ color:var(--verde-700); text-decoration:none; transition:color var(--trans); }
+a:hover{ color:var(--verde-500); }
+
+/* ===== CABECERA ===== */
+.cabecera{ position:sticky; top:0; z-index:1000; background:rgba(242,249,243,0.95);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--linea); }
+.barra-nav{ display:flex; align-items:center; justify-content:space-between;
+  padding:20px 32px; max-width:var(--max); margin:0 auto; }
+.logo{ display:flex; align-items:center; gap:14px; font-family:var(--fuente);
+  font-weight:700; font-size:1.3rem; color:var(--verde-900); letter-spacing:-0.01em; }
+.logo-icono{ width:38px; height:38px; border:1.5px solid var(--verde-600);
+  color:var(--verde-700); border-radius:50%; display:grid; place-items:center;
+  font-size:1rem; transition:all var(--trans); }
+.logo:hover .logo-icono{ background:var(--verde-600); color:var(--blanco); }
+.menu{ display:flex; gap:4px; list-style:none; align-items:center; flex-wrap:wrap; }
+.menu a{ color:var(--texto-suave); padding:6px 14px; font-size:0.82rem;
+  font-weight:600; letter-spacing:0.02em; border-radius:4px; position:relative; }
+.menu a::after{ content:''; position:absolute; left:14px; right:14px; bottom:2px;
+  height:1.5px; background:var(--verde-600); transform:scaleX(0); transform-origin:left;
+  transition:transform var(--trans); }
+.menu a:hover{ color:var(--verde-800); }
+.menu a:hover::after, .menu a.activo::after{ transform:scaleX(1); }
+.menu a.activo{ color:var(--verde-900); }
+.franja-valores{ background:var(--verde-900); color:var(--verde-200); padding:9px 0;
+  text-align:center; font-size:0.72rem; font-weight:700; letter-spacing:0.18em;
+  text-transform:uppercase; }
+
+.pagina-cabecera{ padding:70px 0 40px; border-bottom:1px solid var(--linea); background:var(--verde-50); }
+.etiqueta-seccion{ display:inline-flex; align-items:center; gap:10px; font-size:0.7rem;
+  font-weight:800; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--verde-600); margin-bottom:14px; }
+.etiqueta-seccion::before{ content:''; width:28px; height:1px; background:var(--verde-600); }
+h1{ font-family:var(--fuente); font-size:clamp(2rem,4.5vw,3.2rem);
+  font-weight:700; color:var(--verde-900); line-height:1.12; margin-bottom:16px; }
+h2{ font-family:var(--fuente); font-size:1.45rem; font-weight:700; color:var(--verde-900); margin-bottom:14px; }
+h3{ font-size:1.05rem; font-weight:700; color:var(--verde-800); margin-bottom:6px; }
+p{ margin:0 0 1.1rem; color:var(--texto); }
+
+.seccion{ padding:64px 0; border-bottom:1px solid var(--linea); }
+.rejilla-2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:24px; }
+.tarjeta{ background:var(--blanco); border:1px solid var(--linea); padding:32px 28px; transition:all var(--trans); }
+.tarjeta:hover{ border-color:var(--verde-500); }
+.tarjeta .icono{ font-size:1.4rem; display:inline-block; margin-bottom:14px;
+  width:44px; height:44px; line-height:44px; text-align:center;
+  border:1px solid var(--linea); border-radius:50%; background:var(--verde-50); }
+
+.aviso{ padding:24px 30px; border:1px solid var(--linea);
+  border-left:3px solid var(--verde-600); background:var(--blanco); margin:24px 0; }
+.aviso.exito{ border-left-color:var(--verde-700); background:var(--verde-100); }
+
+.boton{ display:inline-block; padding:12px 28px; font-weight:700; font-size:0.85rem;
+  letter-spacing:0.04em; border-radius:3px; transition:all var(--trans);
+  font-family:var(--fuente-sans); cursor:pointer; }
+.boton.primario{ background:var(--verde-800); color:var(--blanco); border:1.5px solid var(--verde-800); }
+.boton.primario:hover{ background:var(--verde-600); border-color:var(--verde-600); color:var(--blanco); }
+
+.pie{ background:var(--verde-50); color:var(--texto-suave);
+  padding:70px 0 30px; border-top:1px solid var(--linea); }
+.pie-rejilla{ display:grid; grid-template-columns:1.4fr repeat(3,1fr);
+  gap:40px; margin-bottom:44px; }
+.pie h4{ color:var(--verde-900); margin-bottom:16px; font-family:var(--fuente);
+  font-size:1rem; letter-spacing:0.02em; }
+.pie p{ color:var(--texto-suave); font-size:0.9rem; }
+.pie ul{ list-style:none; padding:0; }
+.pie ul li{ margin-bottom:8px; }
+.pie ul a{ color:var(--texto-suave); font-size:0.9rem; }
+.pie ul a:hover{ color:var(--verde-700); }
+.pie-legal{ border-top:1px solid var(--linea); padding-top:26px;
+  font-size:0.8rem; text-align:center; color:var(--texto-suave); }
+.pie-legal a{ color:var(--texto-suave); margin:0 8px; }
+.pie-legal a:hover{ color:var(--verde-700); }
+
+@media (max-width:900px){ .pie-rejilla{ grid-template-columns:1fr 1fr; } }
+@media (max-width:700px){
+  .barra-nav{ padding:16px 20px; flex-wrap:wrap; gap:12px; }
+  .menu a{ padding:6px 10px; font-size:0.78rem; }
+  .contenedor{ padding:0 20px; }
+  .pie-rejilla{ grid-template-columns:1fr; gap:28px; }
+}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="barra-nav" aria-label="Navegación principal">
+    <a href="index.html" class="logo">
+      <span class="logo-icono">🚸</span>
+      <span>Señal Viva</span>
+    </a>
+    <ul class="menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html#cultura">Cultura</a></li>
+      <li><a href="index.html#convivencia">Convivencia</a></li>
+      <li><a href="index.html#actores">Actores</a></li>
+      <li><a href="index.html#compromiso">Compromiso</a></li>
+      <li><a href="contacto.html" class="activo">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="franja-valores">🚸 Cultura vial que se siente · Educación gratuita · Sin pagos · Sin donaciones</div>
+
+<main>
+  <section class="pagina-cabecera">
+    <div class="contenedor">
+      <span class="etiqueta-seccion">Comunicación directa</span>
+      <h1>Contacto</h1>
+      <p style="max-width:650px; color:var(--texto-suave);">¿Tienes dudas sobre el contenido educativo, sugerencias para mejorar esta guía o comentarios sobre cultura vial? Puedes escribir directamente al titular del proyecto.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <span class="icono">📧</span>
+          <h3>Correo electrónico del titular</h3>
+          <p>Responsable: <strong>Marco Javier Vargas Moreno</strong></p>
+          <p><a href="mailto:realesdaniel89@gmail.com">realesdaniel89@gmail.com</a></p>
+          <a href="mailto:realesdaniel89@gmail.com?subject=Consulta%20desde%20Se%C3%B1al%20Viva" class="boton primario" style="margin-top:10px;">Enviar un correo</a>
+        </div>
+        <div class="tarjeta">
+          <span class="icono">🚨</span>
+          <h3>Emergencias en la vía (Colombia)</h3>
+          <p>Señal Viva es un sitio exclusivamente educativo y no atiende emergencias ni recibe denuncias de tránsito.</p>
+          <p>Para urgencias reales, accidentes o emergencias médicas, llama de inmediato a la línea nacional <strong>123</strong>.</p>
+        </div>
+      </div>
+
+      <div class="aviso exito" style="margin-top:34px;">
+        <h3>📌 Sin formularios que recolecten tus datos</h3>
+        <p>Para proteger tu privacidad, esta página no incluye formularios de registro ni almacena información personal en bases de datos. Al escribir al correo electrónico, el mensaje se gestiona directamente desde tu propio proveedor de correo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <h4>🚸 Señal Viva</h4>
+        <p>Guía educativa y gratuita sobre cultura vial y convivencia en la vía, operada por <strong>Marco Javier Vargas Moreno</strong>.</p>
+      </div>
+      <div>
+        <h4>Temas</h4>
+        <ul>
+          <li><a href="index.html#cultura">Cultura vial</a></li>
+          <li><a href="index.html#convivencia">Convivencia</a></li>
+          <li><a href="index.html#actores">Actores viales</a></li>
+          <li><a href="index.html#compromiso">Compromiso</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacidad.html">Política de Privacidad</a></li>
+          <li><a href="politicas-cookies.html">Política de Cookies</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li>Titular: Marco Javier Vargas Moreno</li>
+          <li>📧 <a href="mailto:realesdaniel89@gmail.com">realesdaniel89@gmail.com</a></li>
+          <li>📞 Emergencias: 123</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-legal">
+      <p>© 2026 Señal Viva — Proyecto educativo de Marco Javier Vargas Moreno. Todos los derechos reservados.</p>
+      <p><a href="privacidad.html">Privacidad</a> · <a href="politicas-cookies.html">Cookies</a> · <a href="contacto.html">Contacto</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
